@@ -139,24 +139,18 @@ function editTask(id) {
 // =====================================
 
 function deleteTask(id) {
-
-    const index = tasks.findIndex(
-        task => task.id === id
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this task?"
     );
 
-    if (index === -1) return;
+    if (!confirmDelete) {
+        return;
+    }
 
-    deletedTask = {
-        task: tasks[index],
-        index: index
-    };
-
-    tasks.splice(index, 1);
+    tasks = tasks.filter(task => task.id !== id);
 
     saveTasks();
-
-    render();
-
+    renderTasks();
 }
 
 
