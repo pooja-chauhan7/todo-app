@@ -113,16 +113,41 @@
         <h2 id="modal-title">Are you sure?</h2>
         <p id="modal-message">Do you want to continue?</p>
 
-        <input type="text" id="modal-input"
-            class="modal-input" maxlength="150"
-            placeholder="Enter task name">
+       <div class="edit-fields" id="edit-fields">
+
+    <label for="modal-input">Task Name</label>
+    <input
+        type="text"
+        id="modal-input"
+        class="modal-input"
+        maxlength="150"
+        placeholder="Enter task name"
+    >
+
+    <label for="modal-date">Due Date</label>
+    <input type="date" id="modal-date">
+
+    <label for="modal-priority">Priority</label>
+    <select id="modal-priority">
+        <option value="low">Low Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="high">High Priority</option>
+    </select>
+
+    <label for="modal-category">Category</label>
+    <select id="modal-category">
+        <option value="personal">Personal</option>
+        <option value="work">Work</option>
+        <option value="study">Study</option>
+    </select>
+
+</div>
 
         <div class="modal-actions">
-            <button id="modal-cancel" class="modal-cancel">Cancel</button>
-            <button id="modal-confirm" class="modal-confirm">Confirm</button>
+            <button id="modal-cancel">Cancel</button>
+            <button id="modal-confirm">Confirm</button>
         </div>
     </div>
-</div>
 
 <!-- Toast Notification -->
 <div id="toast" class="toast"></div>

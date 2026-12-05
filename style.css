@@ -664,3 +664,29 @@ body.dark {
         font-size: 13px;
     }
 }
+.edit-fields {
+    display: none;
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.edit-fields label {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #75475b;
+}
+
+.edit-fields input,
+.edit-fields select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.dark .edit-fields label {
+    color: #e9a9c5;
+}
