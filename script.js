@@ -100,7 +100,14 @@ function addTodo() {
 
 }
 
+// Task validation
+const validTaskPattern = /^[\p{L}\p{N}\s.,!?'-]+$/u;
 
+if (!validTaskPattern.test(text)) {
+    alert("Special characters like @, #, $ are not allowed!");
+    input.focus();
+    return;
+}
 // =====================================
 // 5. EDIT TASK
 // =====================================
