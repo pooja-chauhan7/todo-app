@@ -138,6 +138,7 @@ function editTask(id) {
 // 6. DELETE TASK + UNDO
 // =====================================
 
+
 function deleteTask(id) {
     const confirmDelete = confirm(
         "Are you sure you want to delete this task?"
@@ -147,11 +148,27 @@ function deleteTask(id) {
         return;
     }
 
-    tasks = tasks.filter(task => task.id !== id);
+    // Find task and its original position
+    const taskIndex = tasks.findIndex(task => task.id === id);
 
+    if (taskIndex === -1) return;
+
+    // Store deleted task for Undo
+    deletedTask = {
+        task: tasks[taskIndex],
+        index: taskIndex
+    };
+
+    // Remove task
+    tasks.splice(taskIndex, 1);
+
+    // Save updated tasks
     saveTasks();
-    renderTasks();
+
+    // Refresh UI
+    render();
 }
+
 
 
 // =====================================
