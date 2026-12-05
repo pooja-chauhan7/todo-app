@@ -31,11 +31,20 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 
 const datePlaceholder = document.querySelector("#date-placeholder");
 
-dueDateInput.addEventListener("change", () => {
-    datePlaceholder.style.display = dueDateInput.value
-        ? "none"
-        : "block";
-});
+function updateDatePlaceholder() {
+    if (dueDateInput.value) {
+        dueDateInput.classList.add("has-date");
+        datePlaceholder.style.display = "none";
+    } else {
+        dueDateInput.classList.remove("has-date");
+        datePlaceholder.style.display = "block";
+    }
+}
+
+dueDateInput.addEventListener("change", updateDatePlaceholder);
+dueDateInput.addEventListener("input", updateDatePlaceholder);
+
+updateDatePlaceholder();
 
 
 // =====================================
