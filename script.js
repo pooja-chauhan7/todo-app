@@ -34,7 +34,18 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 // 2. APPLICATION STATE
 // =====================================
 
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let tasks = [];
+
+try {
+    tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    if (!Array.isArray(tasks)) {
+        tasks = [];
+    }
+} catch (error) {
+    console.error("Error loading tasks:", error);
+    tasks = [];
+}
 
 let currentFilter = "all";
 let searchText = "";
@@ -42,7 +53,31 @@ let deletedTask = null;
 
 
 // =====================================
-// 3. SAVE TASKS
+// 3. TASK VALIDATION
+// =====================================
+
+function validateTask(text) {
+
+    const validTaskPattern = /^[\p{L}\p{N}\s.,!?'-]+$/u;
+
+    if (!text) {
+        alert("Please enter a task!");
+        input.focus();
+        return false;
+    }
+
+    if (!validTaskPattern.test(text)) {
+        alert("Special characters like @, #, $ are not allowed!");
+        input.focus();
+        return false;
+    }
+
+    return true;
+}
+
+
+// =====================================
+// 4. SAVE TASKS
 // =====================================
 
 function saveTasks() {
@@ -56,16 +91,14 @@ function saveTasks() {
 
 
 // =====================================
-// 4. ADD TASK
+// 5. ADD TASK
 // =====================================
 
 function addTodo() {
 
     const text = input.value.trim();
 
-    if (!text) {
-        alert("Please enter a task!");
-        input.focus();
+    if (!validateTask(text)) {
         return;
     }
 
@@ -89,6 +122,8 @@ function addTodo() {
 
     tasks.unshift(task);
 
+    deletedTask = null;
+
     saveTasks();
 
     input.value = "";
@@ -100,16 +135,9 @@ function addTodo() {
 
 }
 
-// Task validation
-const validTaskPattern = /^[\p{L}\p{N}\s.,!?'-]+$/u;
 
-if (!validTaskPattern.test(text)) {
-    alert("Special characters like @, #, $ are not allowed!");
-    input.focus();
-    return;
-}
 // =====================================
-// 5. EDIT TASK
+// 6. EDIT TASK
 // =====================================
 
 function editTask(id) {
@@ -127,12 +155,13 @@ function editTask(id) {
 
     if (newText === null) return;
 
-    if (!newText.trim()) {
-        alert("Task cannot be empty!");
+    const updatedText = newText.trim();
+
+    if (!validateTask(updatedText)) {
         return;
     }
 
-    task.text = newText.trim();
+    task.text = updatedText;
 
     saveTasks();
 
@@ -142,11 +171,11 @@ function editTask(id) {
 
 
 // =====================================
-// 6. DELETE TASK + UNDO
+// 7. DELETE TASK + UNDO
 // =====================================
 
-
 function deleteTask(id) {
+
     const confirmDelete = confirm(
         "Are you sure you want to delete this task?"
     );
@@ -156,30 +185,34 @@ function deleteTask(id) {
     }
 
     // Find task and its original position
-    const taskIndex = tasks.findIndex(task => task.id === id);
+    const taskIndex = tasks.findIndex(
+        task => task.id === id
+    );
 
     if (taskIndex === -1) return;
 
     // Store deleted task for Undo
     deletedTask = {
+
         task: tasks[taskIndex],
+
         index: taskIndex
+
     };
 
     // Remove task
     tasks.splice(taskIndex, 1);
 
-    // Save updated tasks
     saveTasks();
 
     // Refresh UI
     render();
+
 }
 
 
-
 // =====================================
-// 7. UNDO DELETE
+// 8. UNDO DELETE
 // =====================================
 
 function undoDelete() {
@@ -202,7 +235,7 @@ function undoDelete() {
 
 
 // =====================================
-// 8. COMPLETE / PENDING TASK
+// 9. COMPLETE / PENDING TASK
 // =====================================
 
 function toggleComplete(id) {
@@ -223,7 +256,7 @@ function toggleComplete(id) {
 
 
 // =====================================
-// 9. UPDATE STATISTICS
+// 10. UPDATE STATISTICS
 // =====================================
 
 function updateStatistics() {
@@ -254,7 +287,7 @@ function updateStatistics() {
 
 
 // =====================================
-// 10. SEARCH TASKS
+// 11. SEARCH TASKS
 // =====================================
 
 function searchTasks(taskArray) {
@@ -271,7 +304,7 @@ function searchTasks(taskArray) {
 
 
 // =====================================
-// 11. FILTER TASKS
+// 12. FILTER TASKS
 // =====================================
 
 function filterTasks() {
@@ -302,7 +335,7 @@ function filterTasks() {
 
 
 // =====================================
-// 12. SORT TASKS
+// 13. SORT TASKS
 // =====================================
 
 function sortTasks(taskArray) {
@@ -314,7 +347,9 @@ function sortTasks(taskArray) {
         case "newest":
 
             sortedTasks.sort(
-                (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+                (a, b) =>
+                    new Date(b.createdAt) -
+                    new Date(a.createdAt)
             );
 
             break;
@@ -322,7 +357,9 @@ function sortTasks(taskArray) {
         case "oldest":
 
             sortedTasks.sort(
-                (a, b) => new Date(a.createdAt) - new Date(b.createdAt)
+                (a, b) =>
+                    new Date(a.createdAt) -
+                    new Date(b.createdAt)
             );
 
             break;
@@ -365,7 +402,7 @@ function sortTasks(taskArray) {
 
 
 // =====================================
-// 13. CREATE TASK ELEMENT
+// 14. CREATE TASK ELEMENT
 // =====================================
 
 function createTaskElement(task) {
@@ -394,6 +431,7 @@ function createTaskElement(task) {
 
     meta.className = "task-meta";
 
+
     // Priority Badge
 
     const priorityBadge = document.createElement("span");
@@ -403,6 +441,7 @@ function createTaskElement(task) {
 
     priorityBadge.innerText =
         task.priority + " priority";
+
 
     // Category
 
@@ -415,6 +454,7 @@ function createTaskElement(task) {
 
     meta.appendChild(categoryBadge);
 
+
     // Due Date
 
     if (task.dueDate) {
@@ -424,17 +464,24 @@ function createTaskElement(task) {
         dueDate.innerText =
             "📅 " + task.dueDate;
 
+        const today = new Date()
+            .toLocaleDateString("en-CA");
+
         if (
             !task.completed &&
-            task.dueDate < new Date().toLocaleDateString("en-CA")
+            task.dueDate < today
         ) {
+
             dueDate.style.color = "#d63031";
+
             dueDate.innerText += " (Overdue)";
+
         }
 
         meta.appendChild(dueDate);
 
     }
+
 
     content.appendChild(taskText);
 
@@ -515,7 +562,7 @@ function createTaskElement(task) {
 
 
 // =====================================
-// 14. RENDER TASKS
+// 15. RENDER TASKS
 // =====================================
 
 function render() {
@@ -545,7 +592,7 @@ function render() {
 
 
 // =====================================
-// 15. CLEAR ALL TASKS
+// 16. CLEAR ALL TASKS
 // =====================================
 
 clearAllButton.addEventListener("click", () => {
@@ -570,7 +617,7 @@ clearAllButton.addEventListener("click", () => {
 
 
 // =====================================
-// 16. CLEAR COMPLETED TASKS
+// 17. CLEAR COMPLETED TASKS
 // =====================================
 
 clearCompletedButton.addEventListener("click", () => {
@@ -607,14 +654,14 @@ clearCompletedButton.addEventListener("click", () => {
 
 
 // =====================================
-// 17. UNDO BUTTON
+// 18. UNDO BUTTON
 // =====================================
 
 undoButton.addEventListener("click", undoDelete);
 
 
 // =====================================
-// 18. ADD BUTTON
+// 19. ADD BUTTON
 // =====================================
 
 addButton.addEventListener("click", addTodo);
@@ -634,7 +681,7 @@ input.addEventListener("keydown", (e) => {
 
 
 // =====================================
-// 19. SEARCH EVENT
+// 20. SEARCH EVENT
 // =====================================
 
 searchInput.addEventListener("input", (e) => {
@@ -647,7 +694,7 @@ searchInput.addEventListener("input", (e) => {
 
 
 // =====================================
-// 20. FILTER BUTTONS
+// 21. FILTER BUTTONS
 // =====================================
 
 filterButtons.forEach(button => {
@@ -672,14 +719,14 @@ filterButtons.forEach(button => {
 
 
 // =====================================
-// 21. SORT EVENT
+// 22. SORT EVENT
 // =====================================
 
 sortSelect.addEventListener("change", render);
 
 
 // =====================================
-// 22. DARK / LIGHT MODE
+// 23. DARK / LIGHT MODE
 // =====================================
 
 function setTheme(theme) {
@@ -708,7 +755,7 @@ themeToggle.addEventListener("click", () => {
 
 
 // =====================================
-// 23. INITIALIZE APP
+// 24. INITIALIZE APP
 // =====================================
 
 const savedTheme = localStorage.getItem("theme") || "light";
