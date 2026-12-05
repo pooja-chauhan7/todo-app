@@ -86,10 +86,17 @@
       
 
 <div class="date-input-wrapper">
-    <span id="date-placeholder">Select your date</span>
+    <input
+        type="text"
+        id="date-display"
+        placeholder="Select your date"
+        readonly
+    >
+
     <input
         type="date"
         id="due-date"
+        class="hidden-date-input"
         aria-label="Select your due date"
     >
 </div>

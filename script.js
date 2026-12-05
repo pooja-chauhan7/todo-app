@@ -29,24 +29,35 @@ const themeToggle = document.querySelector("#theme-toggle");
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-const datePlaceholder = document.querySelector("#date-placeholder");
 
-function updateDatePlaceholder() {
-    if (dueDateInput.value) {
-        dueDateInput.classList.add("has-date");
-        datePlaceholder.style.display = "none";
+const dateDisplay = document.querySelector("#date-display");
+
+dateDisplay.addEventListener("click", () => {
+    if (typeof dueDateInput.showPicker === "function") {
+        dueDateInput.showPicker();
     } else {
-        dueDateInput.classList.remove("has-date");
-        datePlaceholder.style.display = "block";
+        dueDateInput.click();
     }
-}
+});
 
-dueDateInput.addEventListener("change", updateDatePlaceholder);
-dueDateInput.addEventListener("input", updateDatePlaceholder);
+dueDateInput.addEventListener("change", () => {
+    if (dueDateInput.value) {
+        const selectedDate = new Date(
+            dueDateInput.value + "T00:00:00"
+        );
 
-updateDatePlaceholder();
-
-
+        dateDisplay.value = selectedDate.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
+    } else {
+        dateDisplay.value = "";
+    }
+});
 // =====================================
 // 2. APPLICATION STATE
 // =====================================
