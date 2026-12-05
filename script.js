@@ -29,6 +29,14 @@ const themeToggle = document.querySelector("#theme-toggle");
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 
+const datePlaceholder = document.querySelector("#date-placeholder");
+
+dueDateInput.addEventListener("change", () => {
+    datePlaceholder.style.display = dueDateInput.value
+        ? "none"
+        : "block";
+});
+
 
 // =====================================
 // 2. APPLICATION STATE
