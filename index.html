@@ -1,180 +1,132 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Advanced Todo App</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- Header -->
-        <header class="header">
-            <div>
-                <h1>My Tasks ✨</h1>
-                <p>Organize your day, one task at a time.</p>
-            </div>
+    <header class="header">
+        <div>
+            <h1>My Tasks ✨</h1>
+            <p>Organize your day, one task at a time.</p>
+        </div>
+        <button id="theme-toggle" class="theme-btn">🌙</button>
+    </header>
 
-            <button id="theme-toggle" class="theme-btn">
-                🌙
-            </button>
-        </header>
+    <section class="stats">
+        <div class="stat-card">
+            <h3 id="total-count">0</h3>
+            <p>Total Tasks</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="pending-count">0</h3>
+            <p>Pending</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="completed-count">0</h3>
+            <p>Completed</p>
+        </div>
+    </section>
 
-        <!-- Statistics -->
-        <section class="stats">
+    <section class="progress-section">
+        <div class="progress-info">
+            <span>Overall Progress</span>
+            <span id="progress-text">0%</span>
+        </div>
+        <div class="progress-container">
+            <div id="progress"></div>
+        </div>
+    </section>
 
-            <div class="stat-card">
-                <h3 id="total-count">0</h3>
-                <p>Total Tasks</p>
-            </div>
+    <section class="add-section">
+        <input type="text" id="my-input"
+            placeholder="What needs to be done?" maxlength="150">
 
-            <div class="stat-card">
-                <h3 id="pending-count">0</h3>
-                <p>Pending</p>
-            </div>
+        <select id="priority">
+            <option value="low">Low Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="high">High Priority</option>
+        </select>
 
-            <div class="stat-card">
-                <h3 id="completed-count">0</h3>
-                <p>Completed</p>
-            </div>
+        <select id="category">
+            <option value="personal">Personal</option>
+            <option value="work">Work</option>
+            <option value="study">Study</option>
+        </select>
 
-        </section>
+        <div class="date-input-wrapper">
+            <input type="text" id="date-display"
+                placeholder="Select your date" readonly>
+            <input type="date" id="due-date"
+                class="hidden-date-input" aria-label="Select your due date">
+        </div>
 
-        <!-- Progress -->
-        <section class="progress-section">
+        <button id="add-button">+ Add Task</button>
+    </section>
 
-            <div class="progress-info">
-                <span>Overall Progress</span>
-                <span id="progress-text">0%</span>
-            </div>
+    <section class="toolbar">
+        <input type="search" id="search-input"
+            placeholder="🔍 Search tasks...">
 
-            <div class="progress-container">
-                <div id="progress"></div>
-            </div>
+        <select id="sort-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="priority">Priority</option>
+            <option value="dueDate">Due Date</option>
+        </select>
+    </section>
 
-        </section>
+    <section class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+    </section>
 
-        <!-- Add Task -->
-        <section class="add-section">
+    <section class="task-section">
+        <ul id="todo-list" class="task-list"></ul>
 
-            <input
-                type="text"
-                id="my-input"
-                placeholder="What needs to be done?"
-                maxlength="150"
-            >
+        <div id="empty-state" class="empty-state">
+            <h2>🎯</h2>
+            <p>No tasks found!</p>
+            <span>Add a new task to get started.</span>
+        </div>
+    </section>
 
-            <select id="priority">
-                <option value="low">Low Priority</option>
-                <option value="medium" selected>Medium Priority</option>
-                <option value="high">High Priority</option>
-            </select>
+    <footer class="footer">
+        <button id="clear-completed">Clear Completed</button>
+        <button id="undo-button" disabled>↩ Undo Delete</button>
+        <button id="clear-all">Clear All</button>
+    </footer>
 
-            <select id="category">
-                <option value="personal">Personal</option>
-                <option value="work">Work</option>
-                <option value="study">Study</option>
-            </select>
-
-      
-
-<div class="date-input-wrapper">
-    <input
-        type="text"
-        id="date-display"
-        placeholder="Select your date"
-        readonly
-    >
-
-    <input
-        type="date"
-        id="due-date"
-        class="hidden-date-input"
-        aria-label="Select your due date"
-    >
 </div>
 
+<!-- Custom Modal -->
+<div class="modal-overlay" id="custom-modal">
+    <div class="custom-modal">
+        <div class="modal-icon" id="modal-icon">🗑️</div>
+        <h2 id="modal-title">Are you sure?</h2>
+        <p id="modal-message">Do you want to continue?</p>
 
+        <input type="text" id="modal-input"
+            class="modal-input" maxlength="150"
+            placeholder="Enter task name">
 
-            <button id="add-button">+ Add Task</button>
-
-        </section>
-
-        <!-- Search and Sort -->
-        <section class="toolbar">
-
-            <input
-                type="search"
-                id="search-input"
-                placeholder="🔍 Search tasks..."
-            >
-
-            <select id="sort-select">
-                <option value="newest">Newest First</option>
-                <option value="oldest">Oldest First</option>
-                <option value="priority">Priority</option>
-                <option value="dueDate">Due Date</option>
-            </select>
-
-        </section>
-
-        <!-- Filters -->
-        <section class="filters">
-
-            <button class="filter-btn active" data-filter="all">
-                All
-            </button>
-
-            <button class="filter-btn" data-filter="pending">
-                Pending
-            </button>
-
-            <button class="filter-btn" data-filter="completed">
-                Completed
-            </button>
-
-        </section>
-
-        <!-- Task List -->
-        <section class="task-section">
-
-            <ul id="todo-list" class="task-list"></ul>
-
-            <div id="empty-state" class="empty-state">
-                <h2>🎯</h2>
-                <p>No tasks found!</p>
-                <span>Add a new task to get started.</span>
-            </div>
-
-        </section>
-
-        <!-- Footer -->
-        <footer class="footer">
-
-            <button id="clear-completed">
-                Clear Completed
-            </button>
-
-            <button id="undo-button" disabled>
-                ↩ Undo Delete
-            </button>
-
-            <button id="clear-all">
-                Clear All
-            </button>
-
-        </footer>
-
+        <div class="modal-actions">
+            <button id="modal-cancel" class="modal-cancel">Cancel</button>
+            <button id="modal-confirm" class="modal-confirm">Confirm</button>
+        </div>
     </div>
+</div>
 
-    <script src="script.js"></script>
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
 
+<script src="script.js"></script>
 </body>
 </html>
